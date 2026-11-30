@@ -1,25 +1,29 @@
 #!/usr/bin/env python3
-"""Write one line of terrible advice from a smart fridge to /output/entry.txt.
+"""Your Fridge's Worst Advice — make.fun entry (program/v1).
 
-Stdlib only, no network, fully deterministic: the same line every run.
+Writes one line of terrible advice from a smart fridge to its owner
+into /output/entry.txt.
 
-The line is written in the fridge's own voice, as honest help with a twist:
-the leftovers are not a problem to throw away, they are a tenant to
-negotiate with. One sentence, no explanation of the joke.
+Deterministic, standard library only, no network access, no input
+files: the line is a fixed string, so every run produces byte-identical
+output.
 """
 
-import os
+from pathlib import Path
 
-LINE = (
-    "Boss, those leftovers have been in here so long they've earned "
-    "squatter's rights \u2014 just declare them a roommate and split the rent."
+ENTRY = (
+    # One sentence, 100-135 characters: inside the gate (1-280 chars)
+    # and short enough that the laugh comes from the line itself.
+    "Eat your midnight snacks in the dark \u2014 I switched my light off "
+    "for you, but I already told the bathroom scale everything."
 )
+
+OUTPUT_PATH = Path("/output/entry.txt")
 
 
 def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
+    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT_PATH.write_text(ENTRY + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
